@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Office / Word temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log

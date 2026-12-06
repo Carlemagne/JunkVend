@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JunkVend — Corrected System Block Diagrams & Flowcharts</title>
+    <style>
+        :root {
+            --primary: #1F4E79;
+            --accent: #27AE60;
+            --bg: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #60A5FA;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(39, 174, 96, 0.2);
+            color: #4ADE80;
+            border: 1px solid #22C55E;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .diagram-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .diagram-card:hover {
+            border-color: #60A5FA;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            color: #F1F5F9;
+            font-weight: 700;
+        }
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .img-wrapper {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .img-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #2563EB;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .download-btn:hover {
+            background: #1D4ED8;
+        }
+        .key-corrections {
+            background: rgba(30, 41, 59, 0.7);
+            border-left: 4px solid #38BDF8;
+            padding: 12px 16px;
+            margin-top: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #CBD5E1;
+        }
+        .key-corrections strong {
+            color: #38BDF8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JunkVend — Corrected Block Diagrams & Flowcharts</h1>
+            <p class="subtitle">IoT Capstone Project | MATA Compound, Barangay Culiat, Quezon City</p>
+            <span class="badge">Architecture Verified & Fixed</span>
+        </header>
+
+        <div class="diagram-grid">
+            <!-- MASTER SYSTEM BLOCK DIAGRAM -->
+            <div class="diagram-card">
+                <div class="card-header">
+                    <div class="card-title">1. Master Hardware & System Block Diagram</div>
+                    <a href="master_system_block_diagram.png" download class="download-btn">Download PNG</a>
+                </div>
+                <p class="card-desc">Complete end-to-end hardware architecture showing Raspberry Pi 5 (Edge Brain), ESP32 (Hardware Sub-Controller), Sensors, Actuators, Power Distribution, and Cloud Ecosystem.</p>
+                <div class="img-wrapper">
+                    <img src="master_system_block_diagram.png" alt="JunkVend Master Hardware Block Diagram">
+                </div>
+                <div class="key-corrections">
+                    <strong>Architecture Division:</strong> RPi 5 handles YOLOv8 AI inference, transaction ledgers, receipt printer, Kiosk UI, and Supabase cloud sync. ESP32 handles timing-critical sensor polling (HX711, IR, Ultrasonic) and motor PWM (L298N DC motor, MG996R servo).
+                </div>
+            </div>
+
+            <!-- DIAGRAM 4: INTAKE & SINGULATION -->
+            <div class="diagram-card">
+                <div class="card-header">
+                    <div class="card-title">2. Stage 1: Citizen Intake, Singulation & Dual-Sensor Acquisition</div>
+                    <a href="diagram_4_intake_corrected.png" download class="download-btn">Download PNG</a>
+                </div>
+                <p class="card-desc">Corrected flowchart for citizen authentication, bulk bottle loading into hopper, DC motor singulation, and sensor acquisition.</p>
+                <div class="img-wrapper">
+                    <img src="diagram_4_intake_corrected.png" alt="Stage 1 Intake Flowchart">
+                </div>
+                <div class="key-corrections">
+                    <strong>Key Fixes:</strong> (1) Removed the premature red "Update balance and history" box at hopper intake. (2) Fixed convergence: Camera (RPi 5) and Load Cell (ESP32) stream data to Raspberry Pi 5 for centralized decision-making.
+                </div>
+            </div>
+
+            <!-- DIAGRAM 3: SORTING & VALUATION -->
+            <div class="diagram-card">
+                <div class="card-header">
+                    <div class="card-title">3. Stage 2: Validation, Actuation & Incentive Valuation</div>
+                    <a href="diagram_3_sorting_corrected.png" download class="download-btn">Download PNG</a>
+                </div>
+                <p class="card-desc">Corrected flowchart for Accept/Reject evaluation, MG996R servo gate routing, and credit calculation.</p>
+                <div class="img-wrapper">
+                    <img src="diagram_3_sorting_corrected.png" alt="Stage 2 Sorting Flowchart">
+                </div>
+                <div class="key-corrections">
+                    <strong>Key Fixes:</strong> (1) Accept/Reject decision happens FIRST. Fixed value table is only queried for ACCEPTED bottles. (2) Controller is Raspberry Pi 5, which issues servo actuation commands to ESP32. (3) Actuator specified as MG996R metal-gear servo.
+                </div>
+            </div>
+
+            <!-- DIAGRAM 2: ARCHITECTURE & OUTPUT -->
+            <div class="diagram-card">
+                <div class="card-header">
+                    <div class="card-title">4. Stage 3 & Telemetry: Output Distribution & Cloud Monitoring</div>
+                    <a href="diagram_2_architecture_corrected.png" download class="download-btn">Download PNG</a>
+                </div>
+                <p class="card-desc">Corrected overview showing transaction finalization, thermal receipt voucher, Kiosk UI display, and Supabase cloud sync.</p>
+                <div class="img-wrapper">
+                    <img src="diagram_2_architecture_corrected.png" alt="Output & Monitoring Overview">
+                </div>
+                <div class="key-corrections">
+                    <strong>Key Fixes:</strong> (1) Raspberry Pi 5 owns transaction finalization and database logging. (2) Ultrasonic telemetry flows through RPi 5 to Supabase Realtime before appearing on Barangay Dashboard. (3) Clarified 7" capacitive touchscreen display.
+                </div>
+            </div>
+
+            <!-- DIAGRAM 1: STORAGE THRESHOLD & COLLECTION -->
+            <div class="diagram-card">
+                <div class="card-header">
+                    <div class="card-title">5. Maintenance Cycle: Storage Capacity Alert & Servicing Loop</div>
+                    <a href="diagram_1_storage_loop_corrected.png" download class="download-btn">Download PNG</a>
+                </div>
+                <p class="card-desc">Closed-loop operational flowchart for bin fill monitoring, automated Semaphore SMS dispatch, and emptying reset.</p>
+                <div class="img-wrapper">
+                    <img src="diagram_1_storage_loop_corrected.png" alt="Storage Maintenance Loop">
+                </div>
+                <div class="key-corrections">
+                    <strong>Key Fixes:</strong> (1) Added automated Semaphore SMS alert alongside Barangay Dashboard. (2) Added green closed-loop reset: emptying the bin clears distance measurement and resets machine status back to Ready.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
